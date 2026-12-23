@@ -72,6 +72,7 @@ data class Output(val key: String, val name: String)
 data class PcSettings(
     val language: String = "auto",
     val engine: String = "",
+    val voices: Map<String, String> = emptyMap(),
     @SerialName("voice_de") val voiceDe: String = "",
     @SerialName("voice_en") val voiceEn: String = "",
     val speed: Float = 1f,
@@ -79,15 +80,24 @@ data class PcSettings(
     @SerialName("split_mode") val splitMode: String = "none",
     @SerialName("split_minutes") val splitMinutes: Int = 30,
     @SerialName("on_existing") val onExisting: String = "number",
-)
+) {
+    fun voice(language: String): String = voices[language] ?: if (language == "de") voiceDe else if (language == "en") voiceEn else ""
+}
 
 @Serializable
 data class Options(
     val engines: List<Choice> = emptyList(),
+    /** Vorlesesprachen und ihre Stimmen; fehlen bei der Windows-App bis Version 3, die nur Deutsch und Englisch kennt. */
+    val languages: List<String> = emptyList(),
+    val voices: Map<String, List<Choice>> = emptyMap(),
     @SerialName("voices_de") val voicesDe: List<Choice> = emptyList(),
     @SerialName("voices_en") val voicesEn: List<Choice> = emptyList(),
     val bitrates: List<Int> = emptyList(),
-)
+) {
+    val textLanguages: List<String> get() = languages.ifEmpty { listOf("de", "en") }
+
+    fun voices(language: String): List<Choice> = voices[language] ?: if (language == "de") voicesDe else if (language == "en") voicesEn else emptyList()
+}
 
 @Serializable
 data class Choice(val id: String, val name: String, val native: Boolean = true)

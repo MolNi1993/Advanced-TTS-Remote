@@ -12,7 +12,7 @@
 <p align="center">
   <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/License-Apache--2.0-blue"></a>
   <img alt="Android 10+" src="https://img.shields.io/badge/Android-10%2B-3DDC84">
-  <a href="../../releases/latest"><img alt="Version 1.0" src="https://img.shields.io/badge/Version-1.0-success"></a>
+  <a href="../../releases/latest"><img alt="Version 2.0" src="https://img.shields.io/badge/Version-2.0-success"></a>
   <img alt="Internet: your own PC only" src="https://img.shields.io/badge/Internet-your%20own%20PC%20only-lightgrey">
 </p>
 
@@ -48,10 +48,11 @@ Cloud und kein Konto: Das Handy spricht direkt mit Ihrem PC.
 - **Senden:** Dateien auswählen oder aus jeder anderen App teilen (TXT, PDF, DOC, DOCX, Samsung Notes), Text eintippen oder einfügen
 - **Steuern:** starten, pausieren, fortsetzen und abbrechen; Fortschritt in echten Textabschnitten und Restzeit, auch als Benachrichtigung
 - **Einreihen von unterwegs:** Was während einer Umwandlung eintrifft, startet direkt danach; ist der PC aus, wartet die App und sendet später
+- **Vorlesen in 11 Sprachen:** automatisch erkannt oder fest eingestellt, mit eigener Stimme je Sprache (ab Advanced TTS 4.0)
 - **Stimme und Ausgabe:** Textsprache, Stimmen, Tempo, MP3-Qualität und Aufteilung ändern, ohne zum PC zu gehen
 - **Anhören:** MP3-Dateien direkt vom PC hören, auch im Hintergrund, mit gemerkter Position und bis zu doppeltem Tempo
 - **Herunterladen:** MP3-Dateien nach `Musik/Advanced TTS` speichern und ohne Verbindung hören
-- **11 Sprachen:** Englisch, Deutsch, Mandarin (Chinesisch), Hindi, Spanisch, Französisch, Arabisch, Bengalisch, Portugiesisch, Russisch
+- **App in 11 Sprachen:** Englisch, Deutsch, Mandarin (Chinesisch), Hindi, Spanisch, Französisch, Arabisch, Bengalisch, Portugiesisch, Russisch
   und Urdu, Auswahl beim ersten Start; helles und dunkles Design
 
 ## Verbinden
@@ -114,4 +115,4 @@ Lizenz.
 
 - Der PC muss eingeschaltet sein und Advanced TTS laufen; die App kann ihn nicht aufwecken.
 - Ein weiteres VPN auf Handy oder PC kann die Verbindung blockieren. Android erlaubt nur ein aktives VPN gleichzeitig.
-- Die Sprachausgabe gibt es auf Deutsch und Englisch.
+- Mit Advanced TTS 3 auf dem PC gibt es die Sprachausgabe nur auf Deutsch und Englisch.

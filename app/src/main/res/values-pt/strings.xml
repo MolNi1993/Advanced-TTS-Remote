@@ -125,11 +125,10 @@
     <string name="voice_note">Aplica-se à próxima conversão.</string>
     <string name="language">Idioma do texto</string>
     <string name="lang_auto">Automático</string>
-    <string name="lang_de">Alemão</string>
-    <string name="lang_en">Inglês</string>
     <string name="engine">Modelo de voz</string>
-    <string name="voice_de">Voz alemã</string>
-    <string name="voice_en">Voz inglesa</string>
+    <string name="voice_for">Voz para</string>
+    <string name="voice">Voz</string>
+    <string name="voice_missing">Este idioma precisa do modelo Libra-TTS no PC. Instale-o no gestor de modelos.</string>
     <string name="speech_speed">Velocidade da fala</string>
     <string name="output_section">Saída</string>
     <string name="bitrate">Qualidade MP3</string>

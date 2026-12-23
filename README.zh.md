@@ -12,7 +12,7 @@
 <p align="center">
   <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/License-Apache--2.0-blue"></a>
   <img alt="Android 10+" src="https://img.shields.io/badge/Android-10%2B-3DDC84">
-  <a href="../../releases/latest"><img alt="Version 1.0" src="https://img.shields.io/badge/Version-1.0-success"></a>
+  <a href="../../releases/latest"><img alt="Version 2.0" src="https://img.shields.io/badge/Version-2.0-success"></a>
   <img alt="Internet: your own PC only" src="https://img.shields.io/badge/Internet-your%20own%20PC%20only-lightgrey">
 </p>
 
@@ -47,10 +47,11 @@
 - **发送：** 选择文件或从其他应用分享（TXT、PDF、DOC、DOCX、Samsung Notes），也可以输入或粘贴文本
 - **控制：** 开始、暂停、继续和取消；以真实文本片段显示进度和剩余时间，通知栏中也能看到
 - **随时排队：** 转换期间发送的内容会在其后立即开始；电脑关机时，应用会等待并稍后发送
+- **支持 11 种语言朗读：** 自动识别或固定为一种语言，每种语言可单独选择音色（需要 Advanced TTS 4.0 或更高版本）
 - **音色与输出：** 更改文本语言、音色、语速、MP3 质量和拆分方式，无需走到电脑前
 - **收听：** 直接播放电脑上的 MP3 文件，支持后台播放、记住位置，最高 2 倍速
 - **下载：** 把 MP3 文件保存到 `Music/Advanced TTS`，没有连接也能收听
-- **11 种语言：** 英语、德语、汉语（普通话）、印地语、西班牙语、法语、阿拉伯语、孟加拉语、葡萄牙语、俄语和乌尔都语，首次启动时选择；支持浅色和深色主题
+- **应用支持 11 种语言：** 英语、德语、汉语（普通话）、印地语、西班牙语、法语、阿拉伯语、孟加拉语、葡萄牙语、俄语和乌尔都语，首次启动时选择；支持浅色和深色主题
 
 ## 连接方式
 
@@ -110,4 +111,4 @@ tests/device_test.py        在设备或模拟器上测试成品 APK
 
 - 电脑必须开机并运行 Advanced TTS；应用无法唤醒电脑。
 - 手机或电脑上的其他 VPN 可能会阻止连接。安卓同一时间只允许一个 VPN 处于活动状态。
-- 语音朗读支持德语和英语。
+- 如果电脑上使用的是 Advanced TTS 3，则只能朗读德语和英语。

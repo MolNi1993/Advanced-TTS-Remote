@@ -125,11 +125,10 @@
     <string name="voice_note">Gilt für die nächste Umwandlung.</string>
     <string name="language">Textsprache</string>
     <string name="lang_auto">Automatisch</string>
-    <string name="lang_de">Deutsch</string>
-    <string name="lang_en">Englisch</string>
     <string name="engine">Sprachmodell</string>
-    <string name="voice_de">Deutsche Stimme</string>
-    <string name="voice_en">Englische Stimme</string>
+    <string name="voice_for">Stimme für</string>
+    <string name="voice">Stimme</string>
+    <string name="voice_missing">Diese Sprache braucht am PC das Modell Libra-TTS. Bitte dort in der Modellverwaltung installieren.</string>
     <string name="speech_speed">Sprechtempo</string>
     <string name="output_section">Ausgabe</string>
     <string name="bitrate">MP3-Qualität</string>

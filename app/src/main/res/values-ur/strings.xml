@@ -125,11 +125,10 @@
     <string name="voice_note">اگلی تبدیلی پر لاگو ہوتا ہے۔</string>
     <string name="language">متن کی زبان</string>
     <string name="lang_auto">خودکار</string>
-    <string name="lang_de">جرمن</string>
-    <string name="lang_en">انگریزی</string>
     <string name="engine">اسپیچ ماڈل</string>
-    <string name="voice_de">جرمن آواز</string>
-    <string name="voice_en">انگریزی آواز</string>
+    <string name="voice_for">آواز کی زبان</string>
+    <string name="voice">آواز</string>
+    <string name="voice_missing">اس زبان کے لیے پی سی پر Libra-TTS ماڈل درکار ہے۔ اسے وہاں ماڈل مینیجر میں انسٹال کریں۔</string>
     <string name="speech_speed">بولنے کی رفتار</string>
     <string name="output_section">آؤٹ پٹ</string>
     <string name="bitrate">MP3 کا معیار</string>

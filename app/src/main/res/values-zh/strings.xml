@@ -125,11 +125,10 @@
     <string name="voice_note">对下一次转换生效。</string>
     <string name="language">文本语言</string>
     <string name="lang_auto">自动</string>
-    <string name="lang_de">德语</string>
-    <string name="lang_en">英语</string>
     <string name="engine">语音模型</string>
-    <string name="voice_de">德语音色</string>
-    <string name="voice_en">英语音色</string>
+    <string name="voice_for">音色语言</string>
+    <string name="voice">音色</string>
+    <string name="voice_missing">此语言需要电脑上的 Libra-TTS 模型。请在电脑的模型管理器中安装。</string>
     <string name="speech_speed">语速</string>
     <string name="output_section">输出</string>
     <string name="bitrate">MP3 质量</string>

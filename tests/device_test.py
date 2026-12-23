@@ -1,6 +1,7 @@
 """Prüft die installierte APK auf einem Gerät oder Emulator gegen Advanced TTS mit Sprach-Attrappe.
 
 Aufruf: python tests/device_test.py <adb> <gerät> <apk> <ordner von Advanced TTS> <ausgabeordner> [--lang en]
+Mit --old <apk> wird zuerst diese ältere Version installiert und gekoppelt und dann aktualisiert.
 """
 import argparse
 import re
@@ -18,6 +19,8 @@ ap.add_argument("--lang", default="en")
 ap.add_argument("--package", default="app.advancedttsremote")
 ap.add_argument("--pc-app", default="Advanced TTS")
 ap.add_argument("--no-language-screen", action="store_true")
+ap.add_argument("--old", help="ältere APK, von der aktualisiert wird")
+ap.add_argument("--old-class", help="Startklasse der älteren APK (Symbol auf dem Startbildschirm)")
 A = ap.parse_args()
 ADB, SERIAL, APK, PROJECT, OUT, PKG = A.adb, A.serial, A.apk, A.project, Path(A.out), A.package
 OUT.mkdir(parents=True, exist_ok=True)
@@ -142,13 +145,14 @@ def share(name, content, mime="text/plain", start_wait=None):
 def run():
     print("Android", sh("getprop ro.build.version.release").strip(), "API", sh("getprop ro.build.version.sdk").strip())
     adb("uninstall", PKG)
-    ok("Installation", "Success" in adb("install", "-r", APK, timeout=180))
+    ok("Installation", "Success" in adb("install", "-r", A.old or APK, timeout=180))
+    start = f"{PKG}/{A.old_class or CLS + '.MainActivity'}"  # Eintrag, auf den das Symbol zeigt
     adb("reverse", f"tcp:{PORT}", f"tcp:{PORT}")
     pc = Pc()
     try:
         sh("logcat -c")
         for _ in range(20):  # kurz nach dem Hochfahren kennt Android die neue App noch nicht
-            if "Error" not in sh(f"am start -W -n {PKG}/{CLS}.MainActivity"):
+            if "Error" not in sh(f"am start -W -n {start}"):
                 break
             time.sleep(3)
         if not A.no_language_screen:
@@ -179,6 +183,13 @@ def run():
         tap(t("connect"))
         until("Kopplung per eingegebenem Code", lambda: find(t("empty_title")), 20)
         shot("04-leer")
+        if A.old:
+            before = sh(f"dumpsys package {PKG} | grep versionName").strip()
+            ok("Update", "Success" in adb("install", "-r", APK, timeout=180))
+            print("       ", before, "→", sh(f"dumpsys package {PKG} | grep versionName").strip())
+            time.sleep(2)
+            ok("bisheriges Symbol startet die neue Version", "Error" not in sh(f"am start -W -n {start}"))
+            until("Kopplung bleibt nach dem Update erhalten", lambda: find(t("empty_title")) and not find(t("scan")), 25)
 
         # Text
         tap(t("add_text"))
@@ -295,7 +306,14 @@ def run():
 
         # Einstellungen, Drehen, dunkles Design
         tap(t("tab_settings"))
-        wait(t("voice_de"))
+        wait(t("voice_for"))
+        tap(t("voice_for"))
+        tap("Hindi", last=True)  # heißt auf Deutsch und Englisch gleich
+        tap("Nina")
+        tap("Omar", last=True)
+        time.sleep(1.5)
+        ok("Stimme für Hindi gewählt", find("Omar") and find("Hindi"))
+        ok("… und am PC gespeichert", "libra/omar" in (OUT / "pc/home/settings.json").read_text(encoding="utf-8"))
         shot("17-einstellungen")
         sh("cmd uimode night yes")
         time.sleep(2)

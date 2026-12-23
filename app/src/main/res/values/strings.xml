@@ -125,11 +125,10 @@
     <string name="voice_note">Applies to the next conversion.</string>
     <string name="language">Text language</string>
     <string name="lang_auto">Automatic</string>
-    <string name="lang_de">German</string>
-    <string name="lang_en">English</string>
     <string name="engine">Speech model</string>
-    <string name="voice_de">German voice</string>
-    <string name="voice_en">English voice</string>
+    <string name="voice_for">Voice for</string>
+    <string name="voice">Voice</string>
+    <string name="voice_missing">This language needs the Libra-TTS model on the PC. Install it there in the model manager.</string>
     <string name="speech_speed">Speaking speed</string>
     <string name="output_section">Output</string>
     <string name="bitrate">MP3 quality</string>

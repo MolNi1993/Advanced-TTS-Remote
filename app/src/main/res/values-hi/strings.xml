@@ -125,11 +125,10 @@
     <string name="voice_note">अगले रूपांतरण पर लागू।</string>
     <string name="language">टेक्स्ट की भाषा</string>
     <string name="lang_auto">स्वचालित</string>
-    <string name="lang_de">जर्मन</string>
-    <string name="lang_en">अंग्रेज़ी</string>
     <string name="engine">वाक् मॉडल</string>
-    <string name="voice_de">जर्मन आवाज़</string>
-    <string name="voice_en">अंग्रेज़ी आवाज़</string>
+    <string name="voice_for">आवाज़ की भाषा</string>
+    <string name="voice">आवाज़</string>
+    <string name="voice_missing">इस भाषा के लिए PC पर Libra-TTS मॉडल चाहिए। कृपया उसे वहाँ मॉडल प्रबंधक में इंस्टॉल करें।</string>
     <string name="speech_speed">बोलने की गति</string>
     <string name="output_section">आउटपुट</string>
     <string name="bitrate">MP3 गुणवत्ता</string>

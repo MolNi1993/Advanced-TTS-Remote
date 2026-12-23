@@ -125,11 +125,10 @@
     <string name="voice_note">Действует для следующего озвучивания.</string>
     <string name="language">Язык текста</string>
     <string name="lang_auto">Автоматически</string>
-    <string name="lang_de">Немецкий</string>
-    <string name="lang_en">Английский</string>
     <string name="engine">Речевая модель</string>
-    <string name="voice_de">Немецкий голос</string>
-    <string name="voice_en">Английский голос</string>
+    <string name="voice_for">Голос для</string>
+    <string name="voice">Голос</string>
+    <string name="voice_missing">Для этого языка на ПК нужна модель Libra-TTS. Установите её там в управлении моделями.</string>
     <string name="speech_speed">Скорость речи</string>
     <string name="output_section">Вывод</string>
     <string name="bitrate">Качество MP3</string>

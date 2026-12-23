@@ -45,10 +45,20 @@ class UiFlowTest {
     private val app: App get() = ApplicationProvider.getApplicationContext()
     private val shots = File(System.getenv("SHOTS") ?: "build/shots").apply { mkdirs() }
 
-    /** Sprache der App im Test (Umgebungsvariable SHOT_LANG); die Beispieldokumente sind deutsch oder englisch wie die Sprachausgabe. */
+    /** Sprache der App im Test (Umgebungsvariable SHOT_LANG); die Beispieldokumente sind in derselben Sprache. */
     private val lang = System.getenv("SHOT_LANG") ?: "en"
-    private val chapter = if (lang == "de") "Kapitel 1 - Einleitung" else "Chapter 1 - Introduction"
-    private val second = if (lang == "de") "Vortrag Notizen" else "Lecture Notes"
+    private class Demo(val chapter: String, val second: String, val sentence: String)
+    private val demo = mapOf(
+        "en" to Demo("Chapter 1 - Introduction", "Lecture Notes", "This is a short text for the audiobook. "),
+        "de" to Demo("Kapitel 1 - Einleitung", "Vortrag Notizen", "Dies ist ein kurzer Text für das Hörbuch. "),
+        "fr" to Demo("Chapitre 1 - Introduction", "Notes de cours", "Ceci est un court texte pour le livre audio. "),
+        "ru" to Demo("Глава 1 - Введение", "Конспект лекций", "Это короткий текст для аудиокниги. "),
+        "zh" to Demo("第一章 引言", "讲座笔记", "这是一段用于有声书的短文。"),
+        "hi" to Demo("अध्याय 1 - परिचय", "व्याख्यान नोट्स", "यह ऑडियोबुक के लिए एक छोटा पाठ है। "),
+        "ar" to Demo("الفصل الأول - مقدمة", "ملاحظات المحاضرة", "هذا نص قصير للكتاب الصوتي. "),
+    ).let { it[lang] ?: it.getValue("en") }
+    private val chapter = demo.chapter
+    private val second = demo.second
     private val texts by lazy { Language.wrap(app) }
     private fun s(id: Int, vararg args: Any): String = texts.getString(id, *args)
 
@@ -138,7 +148,7 @@ class UiFlowTest {
 
             // Text senden und sofort umwandeln
             val textIntent = Intent(app, ShareActivity::class.java).setAction(Intent.ACTION_SEND).setType("text/plain")
-                .putExtra(Intent.EXTRA_SUBJECT, chapter).putExtra(Intent.EXTRA_TEXT, (if (lang == "de") "Dies ist ein kurzer Text für das Hörbuch. " else "This is a short text for the audiobook. ").repeat(60))
+                .putExtra(Intent.EXTRA_SUBJECT, chapter).putExtra(Intent.EXTRA_TEXT, demo.sentence.repeat(60))
             ActivityScenario.launch<ShareActivity>(textIntent).use {
                 waitText(s(R.string.send_title))
                 shot("03b-text-teilen")
@@ -181,11 +191,15 @@ class UiFlowTest {
             shot("08-bibliothek")
 
             tap(s(R.string.tab_settings))
-            waitText(s(R.string.voice_de))
+            waitText(s(R.string.voice_for))
             shot("09-einstellungen")
             tap(s(R.string.language))
-            tap(s(R.string.lang_en), last = true)
-            waitFor("Sprache am PC geändert") { app.link.snapshot.value?.settings?.language == "en" }
+            val hindi = Language.display("hi", java.util.Locale.forLanguageTag(lang))
+            tap(hindi, last = true)
+            waitFor("Sprache am PC geändert") { app.link.snapshot.value?.settings?.language == "hi" }
+            tap("Nina")
+            tap("Omar", last = true)
+            waitFor("Stimme am PC geändert") { app.link.snapshot.value?.settings?.voice("hi") == "libra/omar" }
             hideMessage()
             tap(s(R.string.mode_tailscale), scroll = true)
             waitText(s(R.string.off_no_tailscale))

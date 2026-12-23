@@ -125,11 +125,10 @@
     <string name="voice_note">يسري على التحويل التالي.</string>
     <string name="language">لغة النص</string>
     <string name="lang_auto">تلقائي</string>
-    <string name="lang_de">الألمانية</string>
-    <string name="lang_en">الإنجليزية</string>
     <string name="engine">النموذج الصوتي</string>
-    <string name="voice_de">الصوت الألماني</string>
-    <string name="voice_en">الصوت الإنجليزي</string>
+    <string name="voice_for">الصوت للغة</string>
+    <string name="voice">الصوت</string>
+    <string name="voice_missing">تتطلب هذه اللغة نموذج Libra-TTS على الكمبيوتر. ثبّته هناك من إدارة النماذج.</string>
     <string name="speech_speed">سرعة النطق</string>
     <string name="output_section">الإخراج</string>
     <string name="bitrate">جودة MP3</string>

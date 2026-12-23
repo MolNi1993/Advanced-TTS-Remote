@@ -125,11 +125,10 @@
     <string name="voice_note">পরের রূপান্তর থেকে কার্যকর।</string>
     <string name="language">টেক্সটের ভাষা</string>
     <string name="lang_auto">স্বয়ংক্রিয়</string>
-    <string name="lang_de">জার্মান</string>
-    <string name="lang_en">ইংরেজি</string>
     <string name="engine">স্পিচ মডেল</string>
-    <string name="voice_de">জার্মান কণ্ঠ</string>
-    <string name="voice_en">ইংরেজি কণ্ঠ</string>
+    <string name="voice_for">ভয়েসের ভাষা</string>
+    <string name="voice">ভয়েস</string>
+    <string name="voice_missing">এই ভাষার জন্য পিসিতে Libra-TTS মডেল প্রয়োজন। সেখানে মডেল ম্যানেজার থেকে ইনস্টল করুন।</string>
     <string name="speech_speed">কথার গতি</string>
     <string name="output_section">আউটপুট</string>
     <string name="bitrate">MP3 মান</string>

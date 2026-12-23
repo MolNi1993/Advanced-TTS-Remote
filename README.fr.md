@@ -12,7 +12,7 @@
 <p align="center">
   <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/License-Apache--2.0-blue"></a>
   <img alt="Android 10+" src="https://img.shields.io/badge/Android-10%2B-3DDC84">
-  <a href="../../releases/latest"><img alt="Version 1.0" src="https://img.shields.io/badge/Version-1.0-success"></a>
+  <a href="../../releases/latest"><img alt="Version 2.0" src="https://img.shields.io/badge/Version-2.0-success"></a>
   <img alt="Internet: your own PC only" src="https://img.shields.io/badge/Internet-your%20own%20PC%20only-lightgrey">
 </p>
 
@@ -51,10 +51,11 @@ terminés. Ni cloud ni compte : le téléphone communique directement avec votre
   notification
 - **Mettre en file d’attente à distance :** ce qui arrive pendant une conversion démarre juste après ; si le PC est éteint, l’application
   attend et envoie plus tard
+- **Lecture en 11 langues :** langue détectée automatiquement ou fixée, avec une voix pour chacune (à partir d’Advanced TTS 4.0)
 - **Voix et sortie :** langue du texte, voix, vitesse, qualité MP3 et découpage, sans se déplacer jusqu’au PC
 - **Écouter :** lire les fichiers MP3 directement depuis le PC, même en arrière-plan, avec position mémorisée et vitesse jusqu’à 2×
 - **Télécharger :** enregistrer les MP3 dans `Music/Advanced TTS` et les écouter sans connexion
-- **11 langues :** anglais, allemand, mandarin (chinois), hindi, espagnol, français, arabe, bengali, portugais, russe et ourdou, à choisir au
+- **Application en 11 langues :** anglais, allemand, mandarin (chinois), hindi, espagnol, français, arabe, bengali, portugais, russe et ourdou, à choisir au
   premier lancement ; thème clair et sombre
 
 ## Connexion
@@ -117,4 +118,4 @@ même licence.
 
 - Le PC doit être allumé et Advanced TTS lancé ; l’application ne peut pas le réveiller.
 - Un autre VPN sur le téléphone ou le PC peut bloquer la connexion. Android n’autorise qu’un seul VPN actif à la fois.
-- La voix de synthèse existe en allemand et en anglais.
+- Avec Advanced TTS 3 sur le PC, la voix de synthèse se limite à l’allemand et à l’anglais.

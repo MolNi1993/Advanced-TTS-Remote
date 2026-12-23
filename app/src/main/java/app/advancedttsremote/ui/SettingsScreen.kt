@@ -28,6 +28,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -45,6 +46,7 @@ import app.advancedttsremote.data.Choice
 import app.advancedttsremote.data.Mode
 import app.advancedttsremote.data.Pc
 import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlin.math.roundToInt
 
@@ -62,10 +64,19 @@ fun SettingsScreen(c: Controller, pc: Pc, online: Boolean) {
             fun put(key: String, value: JsonElement) = c.set(mapOf(key to value))
             fun put(key: String, value: String) = put(key, JsonPrimitive(value))
             Section(R.string.voice_section, stringResource(R.string.voice_note)) {
-                Pick(R.string.language, listOf(Choice("auto", stringResource(R.string.lang_auto)), Choice("de", stringResource(R.string.lang_de)), Choice("en", stringResource(R.string.lang_en))), set.language, online) { put("language", it) }
+                val locale = LocalConfiguration.current.locales[0]
+                val languages = s.options.textLanguages.map { Choice(it, Language.display(it, locale)) }.sortedWith(compareBy({ it.id != locale.language }, { it.name }))
+                Pick(R.string.language, listOf(Choice("auto", stringResource(R.string.lang_auto))) + languages, set.language, online) { put("language", it) }
                 if (s.options.engines.size > 1) Pick(R.string.engine, s.options.engines, set.engine, online && !s.running) { put("engine", it) }
-                if (set.language != "en") Pick(R.string.voice_de, s.options.voicesDe, set.voiceDe, online) { put("voice_de", it) }
-                if (set.language != "de") Pick(R.string.voice_en, s.options.voicesEn, set.voiceEn, online) { put("voice_en", it) }
+                // Automatische Erkennung: jede Sprache hat ihre eigene Stimme; feste Sprache: nur deren Stimme
+                var chosen by rememberSaveable { mutableStateOf(languages.first().id) }
+                val lang = if (set.language == "auto") chosen else set.language
+                if (set.language == "auto") Pick(R.string.voice_for, languages, lang, true) { chosen = it }
+                val voices = s.options.voices(lang)
+                Pick(R.string.voice, voices, set.voice(lang), online) {
+                    if (s.options.languages.isEmpty()) put("voice_$lang", it) else put("voices", JsonObject(mapOf(lang to JsonPrimitive(it))))
+                }
+                if (voices.isEmpty()) Text(stringResource(R.string.voice_missing), Modifier.padding(horizontal = 16.dp, vertical = 4.dp), style = MaterialTheme.typography.bodySmall)
                 SpeedRow(set.speed, online) { put("speed", JsonPrimitive(it)) }
             }
             Section(R.string.output_section) {

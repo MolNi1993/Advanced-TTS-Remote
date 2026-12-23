@@ -12,7 +12,7 @@
 <p align="center">
   <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/License-Apache--2.0-blue"></a>
   <img alt="Android 10+" src="https://img.shields.io/badge/Android-10%2B-3DDC84">
-  <a href="../../releases/latest"><img alt="Version 1.0" src="https://img.shields.io/badge/Version-1.0-success"></a>
+  <a href="../../releases/latest"><img alt="Version 2.0" src="https://img.shields.io/badge/Version-2.0-success"></a>
   <img alt="Internet: your own PC only" src="https://img.shields.io/badge/Internet-your%20own%20PC%20only-lightgrey">
 </p>
 
@@ -48,10 +48,11 @@ cloud and no account: the phone talks to your PC directly.
 - **Send:** pick files or share them from any other app (TXT, PDF, DOC, DOCX, Samsung Notes), or type and paste text
 - **Control:** start, pause, resume and cancel; progress in real text segments and remaining time, also as a notification
 - **Queue on the go:** anything sent while the PC is busy starts right afterwards; if the PC is off, the app waits and sends later
+- **Read aloud in 11 languages:** detected automatically or set to one language, with a separate voice for each (from Advanced TTS 4.0)
 - **Voice and output:** text language, voices, speed, MP3 quality and splitting, without walking to the PC
 - **Listen:** stream MP3 files straight from the PC, in the background, with remembered position and up to double speed
 - **Download:** save MP3 files to `Music/Advanced TTS` and hear them without a connection
-- **11 languages:** English, German, Mandarin Chinese, Hindi, Spanish, French, Arabic, Bengali, Portuguese, Russian and Urdu, chosen on
+- **App in 11 languages:** English, German, Mandarin Chinese, Hindi, Spanish, French, Arabic, Bengali, Portuguese, Russian and Urdu, chosen on
   first start; light and dark theme
 
 ## Connecting
@@ -114,4 +115,4 @@ the same license.
 
 - The PC has to be switched on and Advanced TTS has to be running; the app cannot wake it up.
 - Another VPN on phone or PC can block the connection. Android allows only one active VPN at a time.
-- Speech output is available in German and English.
+- With Advanced TTS 3 on the PC, speech output is limited to German and English.

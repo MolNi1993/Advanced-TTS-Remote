@@ -12,6 +12,10 @@ object Language {
         "ar" to "العربية", "bn" to "বাংলা", "pt" to "Português", "ru" to "Русский", "ur" to "اردو",
     )
 
+    /** Name einer Vorlesesprache in der Sprache der App, z. B. „Französisch“. */
+    fun display(code: String, locale: Locale): String =
+        Locale.forLanguageTag(code).getDisplayLanguage(locale).replaceFirstChar { it.titlecase(locale) }
+
     private fun prefs(c: Context) = c.getSharedPreferences("remote", Context.MODE_PRIVATE)
 
     fun code(c: Context): String = prefs(c).getString("language", null) ?: BuildConfig.DEFAULT_LANGUAGE
